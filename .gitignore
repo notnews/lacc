@@ -1,0 +1,8 @@
+data/
+*.parquet
+!coverage/*parquet
+*.partial/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
