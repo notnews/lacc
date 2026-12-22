@@ -2,7 +2,7 @@
 
 The UCLA Communication Studies Archive supplied time-coded television captions in several text formats. This repository provides a Parquet converter and coverage tables for a historical extract. The first and last dated rows in the historical export are January 3, 2005 and March 1, 2012. The collection includes stations in Los Angeles and national networks.
 
-**Data access.** The aggregate tables below are available here. Original caption files and their text are excluded from Git. No public caption release is available from this project. See [UCLA NewsScape](https://bigdatasocialscience.ucla.edu/newsscape/) for information about UCLA's collection.
+**Data access.** The [coverage tables](#coverage) are public. The original captions are not yet available for download or access requests. The [Zenodo draft](https://zenodo.org/uploads/25542940) is visible only to authorized contributors. See [UCLA NewsScape](https://bigdatasocialscience.ucla.edu/newsscape/) for information about UCLA's collection.
 
 ## Coverage
 
