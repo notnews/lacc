@@ -42,6 +42,8 @@ CUES = pa.schema(
     ]
 )
 TAGS = {"CCO", "CC1", "CC2"}
+# str.splitlines() would treat form feeds inside caption text as new records.
+LINE_END = re.compile(r"\r\n|\r|\n")
 
 
 def timestamp(stamp):
@@ -71,7 +73,7 @@ def parse(path, raw):
     headers = {}
     cues = []
     unparsed = 0
-    for line_no, line in enumerate(text.splitlines(), 1):
+    for line_no, line in enumerate(LINE_END.split(text), 1):
         tag, _, value = line.partition("|")
         if tag == "UID" or line.startswith("% "):
             try:
@@ -139,7 +141,7 @@ def verify(folder):
         raw = row["raw_file"]
         if hashlib.sha256(raw).hexdigest() != row["sha256"]:
             raise ValueError(f"Checksum mismatch: {key}")
-        lines = raw.decode("utf-8-sig", errors="replace").splitlines()
+        lines = LINE_END.split(raw.decode("utf-8-sig", errors="replace"))
         last = nonempty = 0
         for _ in range(row["cue_rows"]):
             cue = next(events, None)

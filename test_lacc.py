@@ -29,6 +29,17 @@ class TestCaptions(unittest.TestCase):
         self.assertEqual(events[0]["text"], " First|line  ")
         self.assertEqual([c["line_no"] for c in events], [3, 4, 5])
 
+    def test_control_characters_stay_in_payload(self):
+        body = (
+            b"CC1|20100101000000|a\x0cb\r\n"
+            b"CCO|20100101000001|c\x0bd\r"
+            b"CC2|20100101000002|end\n"
+        )
+        row, cues = lacc.parse("test.txt", body)
+        self.assertEqual(row["nonempty_cues"], 3)
+        self.assertEqual([c["line_no"] for c in cues], [1, 2, 3])
+        self.assertEqual([c["text"] for c in cues], ["a\x0cb", "c\x0bd", "end"])
+
     def test_unparsed(self):
         row, events = lacc.parse(
             "bad.txt", b"CCO|invalid|\xff\nCC3|20100101000000|other"
